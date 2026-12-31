@@ -10,6 +10,7 @@ Independent academic project by Juliana Abu Shakra for Ethical Design in Human-A
 - `interfaces.html`: every screen, what people can do there, and how the three views connect.
 - `agent.html`: how the agent that presents the research works, changed and performed in testing.
 - `video/`: the narrated two-minute animation.
+- `present.html`: slides for the class presentation. Move with the arrow keys.
 - `app/`: the clickable prototype, with older adult, helper and coordinator views.
 - `app/logic.js`: the matching rules from the revised workflow.
 - `images/`: the original flowcharts and wireframes.

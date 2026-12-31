@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HelpAI class slides</title>
+<meta name="claude:search" content="Slide deck for a class presentation of HelpAI, a proposed neighbourhood support service for older adults. Nine slides with a film, what one interview changed, the interfaces, ethical trade-offs, a live demo of the presenting agent, and what is still not fixed. Move with the arrow keys.">
+<meta name="description" content="Class slides for HelpAI: the research, the design, the ethics and the agent.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light!important;--u:min(1vw,1.78vh);--ink:#15261f;--deep:#0f4c38;--or:#c2440f}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
+body{font:400 calc(2.1*var(--u))/1.4 "Atkinson Hyperlegible Next",Arial,sans-serif;color:var(--ink);background:#fff;overflow:hidden}
+section{position:absolute;inset:0;display:none;align-content:center;padding:calc(3*var(--u)) calc(6*var(--u)) calc(7*var(--u));overflow:auto}section.on{display:grid;gap:calc(2.2*var(--u))}
+.blue{background:#c5dbff}.yellow{background:#ffeea6}.green{background:#b5ebcb}.dark{background:var(--deep);color:#fff}
+h1,h2,h3,p{margin:0}h1{font-size:calc(5.8*var(--u));line-height:1.05;font-weight:800;max-width:17ch}h2{font-size:calc(4*var(--u));line-height:1.08;font-weight:800;max-width:44ch}h3{font-size:calc(2.6*var(--u));line-height:1.2;font-weight:800}
+.box{background:#fff;color:var(--ink);border-radius:calc(1.4*var(--u));padding:calc(2.2*var(--u))}
+.two,.three,.four{display:grid;gap:calc(2*var(--u));align-items:stretch}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}
+.big{font-size:calc(2.9*var(--u));font-weight:600;line-height:1.3}.q{font-size:calc(3.1*var(--u));font-weight:800;line-height:1.2;color:#8a2f08;margin-bottom:calc(1.4*var(--u))}
+.lab{font-weight:600;color:var(--deep)}img{width:100%;height:calc(20*var(--u));object-fit:cover;object-position:top;border-radius:calc(.8*var(--u));border:1px solid #15261f33;margin-bottom:calc(1.2*var(--u));display:block}
+video{display:block;margin:auto;height:calc(100vh - 9*var(--u));max-width:100%;aspect-ratio:16/9;background:#000}#film{padding:calc(1*var(--u)) 0 calc(7*var(--u))}
+.step{position:relative}.step:not(:last-child)::after{content:"";position:absolute;left:calc(100% + .35*var(--u));top:50%;border:calc(.9*var(--u)) solid transparent;border-left-color:var(--ink);border-right:0;transform:translateY(-50%);z-index:1}
+ul{margin:calc(1*var(--u)) 0 0;padding-inline-start:1.1em}li{margin-bottom:.45em}a{color:inherit}
+nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:8px 16px;font-size:16px}nav button{font:600 16px "Atkinson Hyperlegible Next",Arial,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--deep);background:#fff;color:var(--deep);cursor:pointer}nav span{background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;min-width:74px;text-align:center}
+:focus-visible{outline:3px solid #1b4fc0;outline-offset:3px}
+@media(max-width:760px){:root{--u:8px}.two,.three,.four{grid-template-columns:1fr}h1,h2{font-size:32px}section{padding:24px 18px 80px;align-content:start}.step:not(:last-child)::after{display:none}video{height:auto;width:100%}}
+</style>
+</head>
+<body>
+<section class="blue"><h1>What makes older adults comfortable asking for help?</h1>
+  <div class="box big" style="max-width:calc(74*var(--u))"><p class="lab">Research question</p><p>Under what conditions would older adults feel comfortable asking for and accepting help with everyday errands?</p></div>
+  <p>Juliana Abu Shakra · Ethical Design in Human-AI Teams · University of Haifa, 2026</p></section>
+
+<section class="dark" id="film"><video controls playsinline preload="auto" poster="video/poster.webp" src="video/helpai.mp4" aria-label="HelpAI film, with narration and captions"></video></section>
+
+<section class="yellow"><h2>One interview changed the design</h2>
+  <div class="two"><div class="box"><p class="q">“No, I do not want that, I want someone human to talk to.”</p><p><b>Before:</b> older adults talk to an AI.</p><p><b>After:</b> a human coordinator talks to them. AI works in the background.</p></div>
+  <div class="box"><p class="q">“Why would I ask a stranger when there is a taxi?”</p><p><b>Before:</b> any available volunteer could be assigned.</p><p><b>After:</b> each older adult decides who may help.</p></div></div>
+  <p class="big">This was one person. It made me question my design. It does not describe all older adults.</p></section>
+
+<section><h2>Three interfaces, one for each stakeholder</h2>
+  <div class="three"><div><img src="images/older-home.webp" alt="Older adult home page"><h3>Older adult</h3><p>Asks for help, chooses who may help, and approves any cost.</p></div>
+  <div><img src="images/coordinator-workspace.webp" alt="Coordinator workspace"><h3>Coordinator</h3><p>Checks every request, and looks for a taxi or delivery when no one is free.</p></div>
+  <div><img src="images/helper-home.webp" alt="Helper home page"><h3>Helper</h3><p>Sees suitable requests on a shared board, and accepts or declines.</p></div></div>
+  <p>I researched the older adult’s point of view. The other two rest on the literature and my own assumptions.</p></section>
+
+<section class="green"><h2>Every ethical choice had a price</h2>
+  <div class="three"><div class="box"><h3>Speed or safety</h3><p style="margin-top:.6em">A person checks every request. It is slower, but a delay is easier to fix than the wrong medication.</p></div>
+  <div class="box"><h3>More helpers or more trust</h3><p style="margin-top:.6em">The older adult decides if volunteers may help. Fewer people may see the request, but only people they accept.</p></div>
+  <div class="box"><h3>Honesty or protection</h3><p style="margin-top:.6em">Nobody is told who declined. It protects the older adult from feeling rejected, and helpers from pressure.</p></div></div></section>
+
+<section class="blue"><h2>The agent looks before it answers</h2>
+  <div class="four"><div class="box step"><h3>Think</h3><p>What do I need to find?</p></div><div class="box step"><h3>Act</h3><p>Use a tool to look in the report.</p></div><div class="box step"><h3>Observe</h3><p>Read the result. Is it enough?</p></div><div class="box step"><h3>Stop</h3><p>Answer with a source, or stop after ten steps.</p></div></div>
+  <div class="box"><h3>RAG is like an exam with an open book</h3><p style="margin-top:.5em">It finds the passages closest in meaning to the question, reads them, and then answers. The question can be in Hebrew and the report in English. It invents less, but it can still make mistakes.</p></div></section>
+
+<section class="dark"><h2>Live demo</h2>
+  <div class="box big" dir="rtl" lang="he" style="font-size:calc(3.6*var(--u))">ספר על החלטת תכנון קודמת ששונתה או נזנחה. מדוע זה קרה?</div>
+  <p class="big">Watch the tool activity: think, act, observe, stop.</p></section>
+
+<section class="yellow"><h2>Building the agent, one problem at a time</h2>
+  <div class="two"><div class="box"><h3>Fixed</h3><ul><li>It could not see images, so I added a tool for them.</li><li>It forgot the conversation. Now it gets the last six messages.</li><li>My free calls ran out. I cut extra calls and added a backup model.</li><li>Answers were too long. Now the length fits the question.</li></ul></div>
+  <div class="box"><h3>Not fixed yet</h3><ul><li>Flowcharts: it can still miss a condition, such as the 48-hour wait.</li><li>It corrects a mistake, but does not say that it was wrong.</li><li>Explaining the feeling of being a burden is better, but not complete.</li></ul></div></div></section>
+
+<section class="green"><h2>Offering help is not enough. People need to feel comfortable asking for it.</h2>
+  <div class="two"><div class="box"><h3>What I cannot say yet</h3><p style="margin-top:.5em">The design has not been tested with users. I did not interview helpers, coordinators, or older adults with little support.</p></div>
+  <div class="box"><h3>What I would do next</h3><p style="margin-top:.5em">Interview them, and test the time limits and the approval step with older adults.</p></div></div>
+  <p class="big">Questions? You can ask the agent.</p></section>
+
+<nav aria-label="Slides"><button type="button" id="b">Back</button><span id="c" aria-live="polite"></span><button type="button" id="n">Next</button></nav>
+<script>
+{
+  const s = [...document.querySelectorAll('section')], v = document.querySelector('video');
+  let i = Math.min(s.length, Math.max(1, parseInt(location.hash.slice(7)) || 1)) - 1;
+  const show = (k) => {
+    i = Math.min(s.length - 1, Math.max(0, k));
+    s.forEach((x, j) => x.classList.toggle('on', j === i));
+    if (s[i].id !== 'film') v.pause();
+    document.getElementById('c').textContent = `${i + 1} / ${s.length}`;
+    history.replaceState(null, '', '#slide-' + (i + 1));
+  };
+  document.getElementById('b').onclick = () => show(i - 1);
+  document.getElementById('n').onclick = () => show(i + 1);
+  addEventListener('keydown', (e) => {
+    if (e.target === v) return;
+    if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && e.target.tagName !== 'BUTTON')) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+  });
+  show(i);
+}
+</script>
+</body>
+</html>
