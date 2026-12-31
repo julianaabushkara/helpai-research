@@ -2,7 +2,7 @@
   const $ = (q) => document.querySelector(q);
 
   // 188 posts: 3 requests, 5 offers
-  $('#dots').innerHTML = Array.from({ length: 188 }, (_, i) => `<i${i < 3 ? ' class="ask"' : i < 8 ? ' class="offer"' : ''}></i>`).join('');
+  if ($('#dots')) $('#dots').innerHTML = Array.from({ length: 188 }, (_, i) => `<i${i < 3 ? ' class="ask"' : i < 8 ? ' class="offer"' : ''}></i>`).join('');
 
   // ---------- Wireframes and flowcharts ----------
   const SHOTS = {
@@ -57,7 +57,9 @@
     const list = (s) => s.map(([c, t]) => `<li class="${c}">${t}</li>`).join('');
     $('#old').innerHTML = list(before(v)); $('#new').innerHTML = list(after(v));
   }
-  form.addEventListener('change', draw);
-  form.addEventListener('submit', (e) => e.preventDefault());
-  draw();
+  if (form) {
+    form.addEventListener('change', draw);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    draw();
+  }
 }

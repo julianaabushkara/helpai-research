@@ -7,6 +7,7 @@ Independent academic project by Juliana Abu Shakra for Ethical Design in Human-A
 ## What is here
 
 - `index.html`: the research site, with the problem, interview, design changes, ethics and limits.
+- `interfaces.html`: every screen, what people can do there, and how the three views connect.
 - `app/`: the clickable prototype, with older adult, helper and coordinator views.
 - `app/logic.js`: the matching rules from the revised workflow.
 - `images/`: the original flowcharts and wireframes.
