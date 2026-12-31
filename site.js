@@ -48,14 +48,24 @@
     if (ride && !taxi) return [...s, C('Explains that no one was found, and that taxis are switched off'), END('No assistance this time, explained by a person', true)];
     return [...s, C(ride ? 'Checks taxi availability and cost' : 'Checks delivery with local shops and pharmacies'), O('Sees the cost and time, then approves or declines'), END(`Approved: the ${ride ? 'taxi' : 'delivery'} is arranged. Declined: nothing is booked and the request stays open.`)];
   }
+  const WHY = [
+    [/^Contacts a human/, 'the participant wanted a person to talk to, not an AI.'],
+    [/^Reviews/, 'a person can notice what an AI misunderstands.'],
+    [/^Reads who/, 'the participant refused help from people he does not know.'],
+    [/^Leaves out/, 'being available is not enough. The older adult has to agree to that kind of helper.'],
+    [/^Checks taxi/, 'the participant would rather pay for a taxi than ask a stranger.'],
+    [/^Checks delivery/, 'the participant already gets help from staff at a local bakery.'],
+    [/^Sees the cost/, 'it is the older adult’s money, so it is their decision.'],
+    [/^Explains/, 'no answer at all could feel like rejection.']
+  ];
+  const reason = (t) => { const w = WHY.find(([r]) => r.test(t)); return w ? `<span class="why3">${w[1]}</span>` : ''; };
   const form = $('#sim');
   function draw() {
     const v = Object.fromEntries(new FormData(form));
     const on = { errand: v.need === 'errand', ride: v.need === 'ride', stranger: v.who === 'stranger', someone: v.who !== 'none' };
     form.querySelectorAll('[data-only]').forEach((f) => { f.hidden = !on[f.dataset.only]; });
-    const list = (s, fresh) => s.map(([c, t]) => `<li class="${c}">${t}${fresh && fresh.test(t) ? ' <b class="new">New</b>' : ''}</li>`).join('');
-    const isNew = /human coordinator|^Reviews|^Reads who|^Leaves out|^Checks (taxi|delivery)|^Sees the cost|^Explains/;
-    $('#old').innerHTML = list(before(v)); $('#new').innerHTML = list(after(v), isNew);
+    const list = (s, why) => s.map(([c, t]) => `<li class="${c}">${t}${why ? reason(t) : ''}</li>`).join('');
+    $('#old').innerHTML = list(before(v)); $('#new').innerHTML = list(after(v), true);
   }
   if (form) {
     form.addEventListener('change', draw);

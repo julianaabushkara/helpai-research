@@ -126,3 +126,8 @@ code{font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow
 @media(max-width:700px){.trade,.talk{grid-template-columns:minmax(0,1fr)}.flows{grid-template-columns:minmax(0,1fr)}.arr{padding:4px 0 14px;transform:rotate(90deg)}.fold>summary h3{font-size:23px}}
 .story .shot img{height:auto;max-height:560px}.story{min-height:600px}.flows{margin-top:18px}
 @media(max-width:700px){.story{min-height:0}.story .shot img{height:auto;max-height:340px}}
+
+/* Always light, also when the browser or the page viewer is in dark mode */
+:root,:root[data-theme],input,select,textarea,button,dialog{color-scheme:only light!important}
+dialog{background:#fff!important;color:var(--ink)!important}
+.why3{display:block;font-size:15px;margin-top:4px}.why3::before{content:"Added because ";font-weight:600}

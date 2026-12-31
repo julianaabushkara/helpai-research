@@ -121,3 +121,7 @@ dialog::backdrop{background:#172b2499}dialog>*{display:grid;gap:16px}
 
 .pages{background:#0f4c38}.pages .wrap{display:flex;gap:4px;padding-block:0;overflow-x:auto}.pages a{color:#fff;text-decoration:none;min-height:46px;display:inline-flex;align-items:center;padding:0 12px;font-size:16px;white-space:nowrap;border-bottom:4px solid transparent}.pages a:hover{text-decoration:underline}.pages [aria-current]{border-color:#ffeea6;font-weight:600}
 @media(max-width:480px){.pages .wrap{gap:0;justify-content:space-between}.pages a{padding:0 6px;font-size:15px}}
+
+/* Always light, also when the browser or the page viewer is in dark mode */
+:root,:root[data-theme],input,select,textarea,button,dialog{color-scheme:only light!important}
+dialog{background:#fff!important;color:var(--ink)!important}
