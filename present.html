@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>HelpAI class slides</title>
-<meta name="claude:search" content="Slide deck for a class presentation of HelpAI, a proposed neighbourhood support service for older adults. Nine slides with a film, what one interview changed, the interfaces, ethical trade-offs, a live demo of the presenting agent, and what is still not fixed. Move with the arrow keys.">
+<meta name="claude:search" content="Slide deck for a class presentation of HelpAI, a proposed neighbourhood support service for older adults. Thirteen slides with a film, the ethical problem and risks, what one interview changed, the interfaces, how the presenting agent calls its tools and uses RAG, a live demo, and what is still not fixed. Move with the arrow keys.">
 <meta name="description" content="Class slides for HelpAI: the research, the design, the ethics and the agent.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
@@ -17,13 +17,16 @@ h1,h2,h3,p{margin:0}h1{font-size:calc(5.8*var(--u));line-height:1.05;font-weight
 .box{background:#fff;color:var(--ink);border-radius:calc(1.4*var(--u));padding:calc(2.2*var(--u))}
 .two,.three,.four{display:grid;gap:calc(2*var(--u));align-items:stretch}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}
 .big{font-size:calc(2.9*var(--u));font-weight:600;line-height:1.3}.q{font-size:calc(3.1*var(--u));font-weight:800;line-height:1.2;color:#8a2f08;margin-bottom:calc(1.4*var(--u))}
-.lab{font-weight:600;color:var(--deep)}img{width:100%;height:calc(20*var(--u));object-fit:cover;object-position:top;border-radius:calc(.8*var(--u));border:1px solid #15261f33;margin-bottom:calc(1.2*var(--u));display:block}
+.lab{font-weight:600;color:var(--deep)}img{width:100%;height:calc(18*var(--u));object-fit:cover;object-position:top;border-radius:calc(.8*var(--u));border:1px solid #15261f33;margin-bottom:calc(1.2*var(--u));display:block}
 video{display:block;margin:auto;height:calc(100vh - 9*var(--u));max-width:100%;aspect-ratio:16/9;background:#000}#film{padding:calc(1*var(--u)) 0 calc(7*var(--u))}
 .step{position:relative}.step:not(:last-child)::after{content:"";position:absolute;left:calc(100% + .35*var(--u));top:50%;border:calc(.9*var(--u)) solid transparent;border-left-color:var(--ink);border-right:0;transform:translateY(-50%);z-index:1}
 ul{margin:calc(1*var(--u)) 0 0;padding-inline-start:1.1em}li{margin-bottom:.45em}a{color:inherit}
 nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:8px 16px;font-size:16px}nav button{font:600 16px "Atkinson Hyperlegible Next",Arial,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--deep);background:#fff;color:var(--deep);cursor:pointer}nav span{background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;min-width:74px;text-align:center}
 :focus-visible{outline:3px solid #1b4fc0;outline-offset:3px}
 @media(max-width:760px){:root{--u:8px}.two,.three,.four{grid-template-columns:1fr}h1,h2{font-size:32px}section{padding:24px 18px 80px;align-content:start}.step:not(:last-child)::after{display:none}video{height:auto;width:100%}}
+#risks .box{padding:calc(1.5*var(--u)) calc(1.8*var(--u))}#risks .three{gap:calc(1.4*var(--u))}#risks{font-size:calc(1.85*var(--u));gap:calc(1.7*var(--u))}#risks h3{font-size:calc(2.3*var(--u))}.tool{--x:1}.tool+.four .box{padding:calc(1.6*var(--u));background:#eef5f0}.tool .box{background:#ffeea6}
+.sm{font-size:calc(1.75*var(--u));gap:calc(1.3*var(--u))}.sm h3{font-size:calc(2.1*var(--u))}.sm .box{padding:calc(1.45*var(--u))}.sm .big{font-size:calc(2.4*var(--u))}#risks{gap:calc(1.5*var(--u))}
+@media(max-width:760px){#risks,.sm{font-size:16px}}
 </style>
 </head>
 <body>
@@ -32,6 +35,10 @@ nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;gap:10px;align-items:ce
   <p>Juliana Abu Shakra · Ethical Design in Human-AI Teams · University of Haifa, 2026</p></section>
 
 <section class="dark" id="film"><video controls playsinline preload="auto" poster="video/poster.webp" src="video/helpai.mp4" aria-label="HelpAI film, with narration and captions"></video></section>
+
+<section class="green"><h2>The ethical problem</h2>
+  <div class="box big"><p>How can we make everyday help easier, without taking away older adults’ independence, dignity, privacy or safety?</p><p style="margin-top:.6em">And without making them feel ashamed, dependent, or like a burden?</p></div>
+  <p class="big">Finding a helper is not enough. The way we offer help can also cause harm.</p></section>
 
 <section class="yellow"><h2>One interview changed the design</h2>
   <div class="two"><div class="box"><p class="q">“No, I do not want that, I want someone human to talk to.”</p><p><b>Before:</b> older adults talk to an AI.</p><p><b>After:</b> a human coordinator talks to them. AI works in the background.</p></div>
@@ -44,6 +51,10 @@ nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;gap:10px;align-items:ce
   <div><img src="images/helper-home.webp" alt="Helper home page"><h3>Helper</h3><p>Sees suitable requests on a shared board, and accepts or declines.</p></div></div>
   <p>I researched the older adult’s point of view. The other two rest on the literature and my own assumptions.</p></section>
 
+<section class="green" id="risks"><h2>Ethical risks, and what the design does</h2>
+  <div class="three"><div class="box"><h3>Misread request</h3><p>AI could mix up a medication or an appointment.</p><p><b>A person checks every request.</b></p></div><div class="box"><h3>Personal safety</h3><p>A helper may enter the home or handle money.</p><p><b>The older adult chooses who may help. Identity checks are still needed.</b></p></div><div class="box"><h3>Privacy</h3><p>Location shows where a helper lives and goes.</p><p><b>Sharing it is optional, and older adults never see it.</b></p></div><div class="box"><h3>Money</h3><p>Someone else could agree to a cost.</p><p><b>Only the older adult can approve it.</b></p></div><div class="box"><h3>Pressure on helpers</h3><p>A favour can turn into a duty.</p><p><b>They can decline privately, without a reason.</b></p></div><div class="box"><h3>Nobody responds</h3><p>Silence can feel like rejection.</p><p><b>The coordinator looks for another way, and explains.</b></p></div></div>
+  <p>These are proposed safeguards. None has been tested.</p></section>
+
 <section class="green"><h2>Every ethical choice had a price</h2>
   <div class="three"><div class="box"><h3>Speed or safety</h3><p style="margin-top:.6em">A person checks every request. It is slower, but a delay is easier to fix than the wrong medication.</p></div>
   <div class="box"><h3>More helpers or more trust</h3><p style="margin-top:.6em">The older adult decides if volunteers may help. Fewer people may see the request, but only people they accept.</p></div>
@@ -51,7 +62,17 @@ nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;gap:10px;align-items:ce
 
 <section class="blue"><h2>The agent looks before it answers</h2>
   <div class="four"><div class="box step"><h3>Think</h3><p>What do I need to find?</p></div><div class="box step"><h3>Act</h3><p>Use a tool to look in the report.</p></div><div class="box step"><h3>Observe</h3><p>Read the result. Is it enough?</p></div><div class="box step"><h3>Stop</h3><p>Answer with a source, or stop after ten steps.</p></div></div>
-  <div class="box"><h3>RAG is like an exam with an open book</h3><p style="margin-top:.5em">It finds the passages closest in meaning to the question, reads them, and then answers. The question can be in Hebrew and the report in English. It invents less, but it can still make mistakes.</p></div></section>
+  <p class="big">It repeats this until it has enough evidence from my report.</p></section>
+
+<section class="sm"><h2>How and when it calls a tool</h2>
+  <div class="four tool"><div class="box"><p class="lab">Where is it?</p><h3>List of sections</h3><p>Shows all headings and image IDs.</p></div><div class="box"><p class="lab">I know the section</p><h3>Read a section</h3><p>Returns the full original text.</p></div><div class="box"><p class="lab">I only know the topic</p><h3>Search by meaning</h3><p>This is the RAG tool. Returns the five closest passages.</p></div><div class="box"><p class="lab">It is about a screen or a flow</p><h3>Look at an image</h3><p>Shows the original flowchart or interface.</p></div></div>
+  <div class="four"><div class="box step"><p>The model reads what each tool does, and picks one or more.</p></div><div class="box step"><p>It writes a request. It cannot run the tool itself.</p></div><div class="box step"><p>My program checks the request and runs the tool.</p></div><div class="box step"><p>The result goes back to the model, and it decides again.</p></div></div>
+  <p>My program makes it use an evidence tool before it may answer.</p></section>
+
+<section class="blue sm"><h2>Why RAG, and how I added it</h2>
+  <div class="two"><div class="box"><h3>Why</h3><ul><li>At first, the agent needed the exact heading to find anything.</li><li>People ask in their own words, and in Hebrew. My report is in English.</li><li>It reads only the relevant parts, not the whole report.</li><li>It can show where the answer came from.</li></ul></div>
+  <div class="box"><h3>How</h3><ul><li>I split the report into 188 short passages.</li><li>A model turns each passage into numbers that represent its meaning.</li><li>The question becomes numbers too, and the five closest passages come back.</li><li>I added this as a new tool, with a description of when to use it.</li></ul></div></div>
+  <p class="big">Like an exam with an open book. It invents less, but it can still make mistakes.</p></section>
 
 <section class="dark"><h2>Live demo</h2>
   <div class="box big" dir="rtl" lang="he" style="font-size:calc(3.6*var(--u))">ספר על החלטת תכנון קודמת ששונתה או נזנחה. מדוע זה קרה?</div>
