@@ -32,6 +32,12 @@ nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;gap:10px;align-items:ce
 .fit{--u:min(.93vw,1.6vh);padding-inline:6vw}
 @media(max-width:760px){.fit{--u:8px;padding-inline:18px}}
 #end{padding-top:calc(2*var(--u));gap:calc(1.1*var(--u))}
+.go{display:inline-block;background:#ffeea6;color:var(--ink);font-weight:800;font-size:calc(2.6*var(--u));padding:.5em 1.1em;border-radius:.5em}
+.bar{display:flex;flex-wrap:wrap;gap:calc(1*var(--u));align-items:center}.bar button{font:600 calc(1.75*var(--u)) "Atkinson Hyperlegible Next",Arial,sans-serif;min-height:44px;padding:.4em 1em;border-radius:.5em;border:2px solid var(--deep);background:#fff;color:var(--deep);cursor:pointer}.bar [aria-pressed=true]{background:var(--deep);color:#fff}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}.track::before{content:"";position:absolute;left:12.5%;right:12.5%;top:calc(2*var(--u));height:4px;background:#15261f55}.track li{margin:0;text-align:center;font-weight:800;font-size:calc(2.2*var(--u));padding-top:calc(4.6*var(--u));position:relative}.track li::before{content:"";position:absolute;left:50%;top:calc(.9*var(--u));width:calc(2.3*var(--u));height:calc(2.3*var(--u));margin-left:calc(-1.15*var(--u));border-radius:50%;background:#fff;border:3px solid var(--deep)}.track li.was::before{background:var(--deep)}
+.track i{position:absolute;top:0;width:calc(4.1*var(--u));height:calc(4.1*var(--u));margin-left:calc(-2.05*var(--u));border-radius:50%;background:var(--or);z-index:1;transition:left .8s cubic-bezier(.5,0,.3,1)}
+.say{min-height:calc(15*var(--u));border:4px solid transparent}.say.now{border-color:var(--or)}#exq{min-height:2.6em}.say p.big{animation:in .5s}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}.say p.big{animation:none}}
 </style>
 </head>
 <body>
@@ -80,18 +86,12 @@ nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;gap:10px;align-items:ce
   <div class="box"><h3>How</h3><ul><li>I split the report into 188 short passages.</li><li>A model turns each passage into numbers that represent its meaning.</li><li>The question becomes numbers too, and the five closest passages come back.</li><li>I added this as a new tool, with a description of when to use it.</li></ul></div></div>
   <p class="big">Like an exam with an open book. It invents less, but it can still make mistakes.</p></section>
 
-<section class="yellow sm fit"><h2>Two real examples from my tests</h2>
-  <div class="two"><div class="box"><p class="lab">A full run</p><h3>“What happens if a helper accepts an urgent medication collection request but never completes it?”</h3>
-  <ul><li><b>Think:</b> asks for three tools at once.</li><li><b>Act:</b> reads two sections and looks at the flowchart.</li><li><b>Observe:</b> the coordinator can follow every request on a board.</li><li><b>Stop:</b> the report does not describe an automatic alert.</li></ul>
-  <p><b>My opinion:</b> correct. I never wrote about an alert, and it did not invent one. It knew where to look, so it did not need RAG.</p></div>
-  <div class="box"><p class="lab">A search with RAG</p><h3>“What were the limitations of the interview?”</h3>
-  <ul><li>Section 3.4, Limitations of the Interview <b>0.892</b></li><li>Section 3.4, another passage <b>0.887</b></li><li>Section 3.2, Conducting the Interview <b>0.845</b></li></ul>
-  <p>The number shows how close the meaning is. The right section came first.</p></div></div>
-  <p><a href="agent.html" target="_blank" rel="noopener">Follow more runs, step by step</a></p></section>
-
-<section class="dark"><h2>Live demo</h2>
-  <div class="box big" dir="rtl" lang="he" style="font-size:calc(3.6*var(--u))">ספר על החלטת תכנון קודמת ששונתה או נזנחה. מדוע זה קרה?</div>
-  <p class="big">Watch the tool activity: think, act, observe, stop.</p></section>
+<section class="yellow sm fit" id="ex"><h2>How it thought, and what happened</h2>
+  <div class="bar"><button type="button" data-ex="0">A full run</button><button type="button" data-ex="1">A search with RAG</button></div>
+  <p class="big" id="exq"></p>
+  <ol class="track" id="track"></ol>
+  <div class="two"><div class="box say"><p class="lab" id="l1"></p><p class="big" id="t1"></p></div><div class="box say"><p class="lab" id="l2"></p><p class="big" id="t2"></p></div></div>
+  <div class="bar"><button type="button" id="play">Pause</button><button type="button" id="stepb">Next part</button><span id="exc"></span><a href="agent.html" target="_blank" rel="noopener">More runs on the agent page</a></div></section>
 
 <section class="yellow"><h2>Building the agent, one problem at a time</h2>
   <div class="two"><div class="box"><h3>Fixed</h3><ul><li>It could not see images, so I added a tool for them.</li><li>It forgot the conversation. Now it gets the last six messages.</li><li>My free calls ran out. I cut extra calls and added a backup model.</li><li>Answers were too long. Now the length fits the question.</li></ul></div>
@@ -103,17 +103,60 @@ nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;gap:10px;align-items:ce
   <div class="box"><h3>What I cannot say yet</h3><p>The design has not been tested with users. I did not interview helpers, coordinators, or older adults with little support.</p></div>
   <div class="box"><h3>What I would do next</h3><p>Interview them, and test the time limits and the approval step with older adults.</p></div></div>
   <div class="also"><b>See what I did:</b><a href="index.html" target="_blank" rel="noopener">The research</a><a href="interfaces.html" target="_blank" rel="noopener">The interfaces</a><a href="agent.html" target="_blank" rel="noopener">The agent</a><a href="app/index.html" target="_blank" rel="noopener">The app</a></div>
-  <p><b>Questions? You can ask the agent.</b></p></section>
+  </section>
+
+<section class="dark"><h2>Live demo: ask the agent</h2>
+  <p><a class="go" href="https://74adba10a4277ab024.gradio.live" target="_blank" rel="noopener">Open the live agent</a></p>
+  <div class="box big" dir="rtl" lang="he" style="font-size:calc(3.4*var(--u))">ספר על החלטת תכנון קודמת ששונתה או נזנחה. מדוע זה קרה?</div>
+  <p class="big">Watch the tool activity: think, act, observe, stop. Then ask your own question.</p></section>
 
 <nav aria-label="Slides"><button type="button" id="b">Back</button><span id="c" aria-live="polite"></span><button type="button" id="n">Next</button></nav>
 <script>
 {
+  // ---------- Animated example ----------
+  const $ = (x) => document.getElementById(x);
+  const EX = [
+    { q: '“Which stakeholder is least represented here, and how could this system fail or negatively affect them?”', n: ['Think', 'Act', 'Observe', 'Stop'], l: ["How it thought, in simple words", "What happened"], s: [
+      [0, 'I need evidence from the report first.', 'It asks for one tool.', 0],
+      [1, 'The section on limitations should say who is missing.', 'My program opens section 3.4, Limitations of the Interview.', 1],
+      [2, 'Helpers and coordinators were not interviewed.', 'The text of section 3.4 comes back.', 1],
+      [0, 'Is this enough? I still need the risks.', 'It checks its evidence, then asks for one more tool.', 0],
+      [1, 'The section on ethical risks should have them.', 'My program opens section 4.3, Ethical Risk Factors.', 1],
+      [2, 'Now I have pressure, privacy and responsibility.', 'The text of section 4.3 comes back.', 1],
+      [3, 'I have enough evidence.', 'It answers: helpers and coordinators, with their risks, from sections 3.4 and 4.3.', 1]] },
+    { q: '“What were the limitations of the interview?”', n: ['Question', 'Numbers', 'Compare', 'Passages'], l: ['In simple words', 'What the tool does'], s: [
+      [0, 'Someone asks in their own words.', 'The search tool gets the question.', 1],
+      [1, 'Words become something a computer can compare.', 'A model turns the question into numbers that represent its meaning.', 1],
+      [2, 'Which parts of the report mean something similar?', 'The tool compares it with all 188 passages.', 1],
+      [3, 'The right section came first.', 'Section 3.4 (0.892), section 3.4 again (0.887), section 3.2 (0.845).', 1]] }
+  ];
+  let ex = 0, at = 0, timer = 0;
+  const halt = () => { clearInterval(timer); timer = 0; $('play').textContent = 'Play'; };
+  const part = () => {
+    const e = EX[ex], [node, a, b, side] = e.s[at];
+    document.querySelectorAll('[data-ex]').forEach((x, k) => x.setAttribute('aria-pressed', k === ex));
+    $('exq').textContent = e.q; $('l1').textContent = e.l[0]; $('l2').textContent = e.l[1];
+    if ($('track').dataset.ex !== String(ex)) { $('track').innerHTML = '<i></i>' + e.n.map((x) => `<li>${x}</li>`).join(''); $('track').dataset.ex = ex; }
+    $('track').firstChild.style.left = 12.5 + node * 25 + '%';
+    const seen = e.s.slice(0, at + 1).map((x) => x[0]);
+    $('track').querySelectorAll('li').forEach((x, k) => x.classList.toggle('was', seen.includes(k)));
+    [['t1', a], ['t2', b]].forEach(([id, t], k) => { const o = $(id), c = o.cloneNode(false); c.textContent = t; o.replaceWith(c); c.parentElement.classList.toggle('now', k === side); });
+    $('exc').textContent = `Part ${at + 1} of ${e.s.length}`;
+  };
+  const next = () => { if (at < EX[ex].s.length - 1) { at += 1; part(); } if (at === EX[ex].s.length - 1) halt(); };
+  const play = () => { if (at === EX[ex].s.length - 1) at = 0; part(); clearInterval(timer); timer = setInterval(next, 3800); $('play').textContent = 'Pause'; };
+  $('play').onclick = () => (timer ? halt() : play());
+  $('stepb').onclick = () => { halt(); if (at === EX[ex].s.length - 1) at = -1; at += 1; part(); };
+  document.querySelectorAll('[data-ex]').forEach((x) => { x.onclick = () => { ex = Number(x.dataset.ex); at = 0; play(); }; });
+  part();
+
   const s = [...document.querySelectorAll('section')], v = document.querySelector('video');
   let i = Math.min(s.length, Math.max(1, parseInt(location.hash.slice(7)) || 1)) - 1;
   const show = (k) => {
     i = Math.min(s.length - 1, Math.max(0, k));
     s.forEach((x, j) => x.classList.toggle('on', j === i));
     if (s[i].id !== 'film') v.pause();
+    if (s[i].id === 'ex') { at = 0; play(); } else halt();
     document.getElementById('c').textContent = `${i + 1} / ${s.length}`;
     history.replaceState(null, '', '#slide-' + (i + 1));
   };
@@ -121,7 +164,7 @@ nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;gap:10px;align-items:ce
   document.getElementById('n').onclick = () => show(i + 1);
   addEventListener('keydown', (e) => {
     if (e.target === v) return;
-    if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && e.target.tagName !== 'BUTTON')) { e.preventDefault(); show(i + 1); }
+    if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !['BUTTON', 'A'].includes(e.target.tagName))) { e.preventDefault(); show(i + 1); }
     if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
   });
   show(i);

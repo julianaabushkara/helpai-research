@@ -40,5 +40,15 @@
   el('back').onclick = () => { n = Math.max(0, n - 1); draw(); };
   el('on').onclick = () => { n = Math.min(RUNS[run][2].length - 1, n + 1); draw(); };
   el('asks').onclick = (e) => { const b = e.target.closest('[data-run]'); if (b) { run = Number(b.dataset.run); n = 2; draw(); } };
+  // Play moves through the run by itself
+  let clock = 0;
+  const pause = () => { clearInterval(clock); clock = 0; el('auto').textContent = 'Play'; };
+  el('auto').onclick = () => {
+    if (clock) return pause();
+    if (n === RUNS[run][2].length - 1) n = 0; draw();
+    el('auto').textContent = 'Pause';
+    clock = setInterval(() => { n += 1; draw(); if (n === RUNS[run][2].length - 1) pause(); }, 3500);
+  };
+  ['back', 'on', 'asks'].forEach((id) => el(id).addEventListener('click', pause));
   n = 2; draw();
 }
