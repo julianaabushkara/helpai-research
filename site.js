@@ -62,4 +62,15 @@
     form.addEventListener('submit', (e) => e.preventDefault());
     draw();
   }
+
+  // ---------- Mark the current section in the page menu ----------
+  const links = [...document.querySelectorAll('.sub a')], seen = links.map((l) => document.querySelector(l.hash));
+  const mark = () => {
+    let k = -1;
+    seen.forEach((x, n) => { if (x.getBoundingClientRect().top < 170) k = n; });
+    links.forEach((l, n) => { n === k ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); });
+  };
+  let wait = 0;
+  addEventListener('scroll', () => { if (!wait) wait = requestAnimationFrame(() => { wait = 0; mark(); }); }, { passive: true });
+  mark();
 }

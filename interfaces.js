@@ -39,4 +39,58 @@
   el('next').onclick = () => move(1);
   el('tabs').onclick = (e) => { const b = e.target.closest('[data-story]'); if (b) { story = Number(b.dataset.story); step = 0; draw(); } };
   draw();
+
+  // ---------- One screen at a time in each role's section; #older-home and similar links still work ----------
+  document.documentElement.classList.add('js');
+  const pick = (id) => {
+    const s = document.getElementById(id);
+    if (!s || !s.classList.contains('screen')) return false;
+    const box = s.parentElement;
+    box.querySelectorAll('.screen').forEach((x) => x.classList.toggle('on', x === s));
+    box.querySelectorAll('.jump a').forEach((a) => { a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+    return true;
+  };
+  document.querySelectorAll('.jump').forEach((n) => {
+    pick(n.querySelector('a').hash.slice(1));
+    n.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); pick(a.hash.slice(1)); } });
+  });
+  const fromHash = () => { const id = location.hash.slice(1); if (id && pick(id)) document.getElementById(id).parentElement.scrollIntoView(); };
+  addEventListener('hashchange', fromHash); fromHash();
+
+  // ---------- Map: who shares what ----------
+  const WHO = {
+    older: ['Older adult', 'David', 16, 50, [['coord', 'The request, messages, and a yes or no to a cost'], ['ai', 'Who may help, favourite places, and if a taxi is allowed']],
+      ['The status of each request, in plain words', 'The name of the person who accepts', 'The cost and time of a taxi or delivery, before it is booked'], ['Who declined', 'A helper’s location or schedule']],
+    coord: ['Coordinator', 'Rina', 50, 17, [['ai', 'A request that is checked and complete'], ['older', 'A taxi or delivery to approve, or an explanation']],
+      ['Every request, with the person’s preferences', 'Contact details, and her own private notes'], ['She cannot approve a cost. That is the older adult’s choice.']],
+    ai: ['HelpAI', 'in the background', 50, 83, [['helper', 'Only requests that suit them, on the right board']],
+      ['The older adult’s preferences', 'When helpers are free, and any plans they chose to share'], ['The coordinator’s private notes', 'It does not talk to the older adult']],
+    helper: ['Helper', 'Samir', 84, 50, [['older', 'Their name when they accept, and when the task is done']],
+      ['What is needed, where, and by when', 'How much time a ride takes in total'], ['Phone numbers, private notes and personal records', 'Requests from people who have not allowed them to help']]
+  };
+  const net = el('net'), svg = net.querySelector('svg');
+  let me = 'older';
+  net.insertAdjacentHTML('beforeend', Object.entries(WHO).map(([k, w]) => `<button type="button" class="${k}" data-who="${k}" style="left:${w[2]}%;top:${w[3]}%"><b>${w[0]}</b>${w[1]}</button>`).join(''));
+  function lines() {
+    const W = net.clientWidth, H = net.clientHeight, b = net.querySelector('button');
+    const hw = b.offsetWidth / 2 + 8, hh = b.offsetHeight / 2 + 8;
+    svg.innerHTML = Object.entries(WHO).flatMap(([k, w]) => w[4].map(([to]) => {
+      const t = WHO[to], both = t[4].some(([x]) => x === k);
+      let x1 = w[2] * W / 100, y1 = w[3] * H / 100, x2 = t[2] * W / 100, y2 = t[3] * H / 100;
+      const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, o = both ? 11 : 0;
+      const edge = Math.min(hw / Math.max(Math.abs(ux), 1e-6), hh / Math.max(Math.abs(uy), 1e-6)) + (both ? 6 : 0);
+      x1 += ux * edge - uy * o; y1 += uy * edge + ux * o; x2 -= ux * (edge + 14) + uy * o; y2 -= uy * (edge + 14) - ux * o;
+      return `<g class="${k === me ? 'on' : ''}"><path d="M${x1} ${y1}L${x2} ${y2}"/><path class="hd" d="M${x2 - uy * 9} ${y2 + ux * 9}L${x2 + ux * 15} ${y2 + uy * 15}L${x2 + uy * 9} ${y2 - ux * 9}z"/></g>`;
+    })).join('');
+  }
+  function person(k) {
+    me = k;
+    const [role, , , , sends, sees, not] = WHO[k], li = (a) => a.map((x) => `<li>${x}</li>`).join('');
+    net.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.who === k));
+    el('info').innerHTML = `<h3>${role}</h3><h4>Sends</h4><ul>${sends.map(([to, x]) => `<li>${x} <span class="chip ${to}">to ${to === 'ai' ? 'HelpAI' : 'the ' + WHO[to][0].toLowerCase()}</span></li>`).join('')}</ul><h4>Can see</h4><ul>${li(sees)}</ul><h4>Stays private, or is not allowed</h4><ul>${li(not)}</ul>`;
+    lines();
+  }
+  net.onclick = (e) => { const b = e.target.closest('[data-who]'); if (b) person(b.dataset.who); };
+  const size = new ResizeObserver(lines); size.observe(net);
+  person('older');
 }
