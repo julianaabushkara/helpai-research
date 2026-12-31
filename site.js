@@ -6,7 +6,6 @@
 
   // ---------- Wireframes and flowcharts ----------
   const SHOTS = {
-    flows: [['flow-existing', 'How people get help today'], ['flow-initial', 'First design'], ['flow-revised', 'After the interview']],
     older: [['older-home', 'Home page'], ['older-preferences', 'Who may help'], ['older-ride', 'Asking for a ride'], ['older-manage', 'Declining is not cancelling']],
     helper: [['helper-home', 'Availability and privacy'], ['helper-task', 'Accept or decline privately']],
     coord: [['coordinator-workspace', 'Request overview'], ['coordinator-intake', 'Collecting details by phone'], ['coordinator-taxi', 'Checking a taxi']]
@@ -54,8 +53,9 @@
     const v = Object.fromEntries(new FormData(form));
     const on = { errand: v.need === 'errand', ride: v.need === 'ride', stranger: v.who === 'stranger', someone: v.who !== 'none' };
     form.querySelectorAll('[data-only]').forEach((f) => { f.hidden = !on[f.dataset.only]; });
-    const list = (s) => s.map(([c, t]) => `<li class="${c}">${t}</li>`).join('');
-    $('#old').innerHTML = list(before(v)); $('#new').innerHTML = list(after(v));
+    const list = (s, fresh) => s.map(([c, t]) => `<li class="${c}">${t}${fresh && fresh.test(t) ? ' <b class="new">New</b>' : ''}</li>`).join('');
+    const isNew = /human coordinator|^Reviews|^Reads who|^Leaves out|^Checks (taxi|delivery)|^Sees the cost|^Explains/;
+    $('#old').innerHTML = list(before(v)); $('#new').innerHTML = list(after(v), isNew);
   }
   if (form) {
     form.addEventListener('change', draw);
