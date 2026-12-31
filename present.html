@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>HelpAI class slides</title>
-<meta name="claude:search" content="Slide deck for a class presentation of HelpAI, a proposed neighbourhood support service for older adults. Thirteen slides with a film, the ethical problem and risks, what one interview changed, the interfaces, how the presenting agent calls its tools and uses RAG, a live demo, and what is still not fixed. Move with the arrow keys.">
+<meta name="claude:search" content="Slide deck for a class presentation of HelpAI, a proposed neighbourhood support service for older adults. Fourteen slides with a film, the ethical problem and risks, what one interview changed, the interfaces, how the presenting agent calls its tools and uses RAG, a live demo, and what is still not fixed. Move with the arrow keys.">
 <meta name="description" content="Class slides for HelpAI: the research, the design, the ethics and the agent.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
@@ -27,6 +27,10 @@ nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;gap:10px;align-items:ce
 #risks .box{padding:calc(1.5*var(--u)) calc(1.8*var(--u))}#risks .three{gap:calc(1.4*var(--u))}#risks{font-size:calc(1.85*var(--u));gap:calc(1.7*var(--u))}#risks h3{font-size:calc(2.3*var(--u))}.tool{--x:1}.tool+.four .box{padding:calc(1.6*var(--u));background:#eef5f0}.tool .box{background:#ffeea6}
 .sm{font-size:calc(1.75*var(--u));gap:calc(1.3*var(--u))}.sm h3{font-size:calc(2.1*var(--u))}.sm .box{padding:calc(1.45*var(--u))}.sm .big{font-size:calc(2.4*var(--u))}#risks{gap:calc(1.5*var(--u))}
 @media(max-width:760px){#risks,.sm{font-size:16px}}
+.also{display:flex;flex-wrap:wrap;gap:calc(.8*var(--u));align-items:center;font-size:calc(1.7*var(--u))}.also a{background:#fff;border-radius:99px;padding:.35em 1em;color:var(--deep)}.box a{color:var(--deep)}a:hover{text-decoration-thickness:3px}
+.tag{display:inline-block;background:var(--deep);color:#fff;border-radius:99px;padding:.1em .8em;font-weight:600;font-size:calc(1.7*var(--u));margin:.6em 0 .3em}.rag{outline:4px solid var(--deep)}.nums b{font-size:calc(5*var(--u));color:var(--or);line-height:1;margin:0 .1em 0 0}.nums{font-weight:600}.sm .q{font-size:calc(2.5*var(--u))}
+.fit{--u:min(.93vw,1.6vh);padding-inline:6vw}
+@media(max-width:760px){.fit{--u:8px;padding-inline:18px}}
 </style>
 </head>
 <body>
@@ -40,15 +44,16 @@ nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;gap:10px;align-items:ce
   <div class="box big"><p>Under what conditions would older adults be more inclined to ask for help, and accept it?</p><p style="margin-top:.6em">They should not have to give up their independence, dignity, privacy or safety, or feel ashamed, dependent, or like a burden.</p></div>
   <p class="big">Help can be available, and people may still not ask for it.</p></section>
 
-<section class="yellow"><h2>One interview changed the design</h2>
-  <div class="two"><div class="box"><p class="q">“No, I do not want that, I want someone human to talk to.”</p><p><b>Before:</b> older adults talk to an AI.</p><p><b>After:</b> a human coordinator talks to them. AI works in the background.</p></div>
-  <div class="box"><p class="q">“Why would I ask a stranger when there is a taxi?”</p><p><b>Before:</b> any available volunteer could be assigned.</p><p><b>After:</b> each older adult decides who may help.</p></div></div>
-  <p class="big">This was one person. It made me question my design. It does not describe all older adults.</p></section>
+<section class="yellow fit"><h2>One interview changed the design</h2>
+  <div class="two"><div class="box"><p class="q">“No, I do not want that, I want someone human to talk to.”</p><p><b>Before:</b> older adults talk to an AI.</p><p><b>After:</b> a human coordinator talks to them. AI works in the background.</p><p><a href="index.html#find-ai" target="_blank" rel="noopener">See this finding</a></p></div>
+  <div class="box"><p class="q">“Why would I ask a stranger when there is a taxi?”</p><p><b>Before:</b> any available volunteer could be assigned.</p><p><b>After:</b> each older adult decides who may help.</p><p><a href="index.html#find-trust" target="_blank" rel="noopener">See this finding</a></p></div></div>
+  <div class="also"><b>Also changed:</b><a href="index.html#find-favours" target="_blank" rel="noopener">No favours expected in return</a><a href="index.html#find-support" target="_blank" rel="noopener">A taxi or delivery when no one is free</a><a href="index.html#find-support" target="_blank" rel="noopener">Familiar shops and pharmacies</a><a href="index.html#find-burden" target="_blank" rel="noopener">Ask once, not one by one</a><a href="index.html#find-privacy" target="_blank" rel="noopener">Helpers see only what they need</a></div>
+  <p>This was one person. It made me question my design. It does not describe all older adults.</p></section>
 
-<section><h2>Three interfaces, one for each stakeholder</h2>
-  <div class="three"><div><img src="images/older-home.webp" alt="Older adult home page"><h3>Older adult</h3><p>Asks for help, chooses who may help, and approves any cost.</p></div>
-  <div><img src="images/coordinator-workspace.webp" alt="Coordinator workspace"><h3>Coordinator</h3><p>Checks every request, and looks for a taxi or delivery when no one is free.</p></div>
-  <div><img src="images/helper-home.webp" alt="Helper home page"><h3>Helper</h3><p>Sees suitable requests on a shared board, and accepts or declines.</p></div></div>
+<section class="fit"><h2>Three interfaces, one for each stakeholder</h2>
+  <div class="three"><div><a href="interfaces.html#older" target="_blank" rel="noopener"><img src="images/older-home.webp" alt="Older adult home page: see all screens"></a><h3>Older adult</h3><p>Asks for help, chooses who may help, and approves any cost.</p><p><a href="app/index.html#older" target="_blank" rel="noopener">Open it in the app</a></p></div>
+  <div><a href="interfaces.html#coord" target="_blank" rel="noopener"><img src="images/coordinator-workspace.webp" alt="Coordinator workspace: see all screens"></a><h3>Coordinator</h3><p>Checks every request, and looks for a taxi or delivery when no one is free.</p><p><a href="app/index.html#coordinator" target="_blank" rel="noopener">Open it in the app</a></p></div>
+  <div><a href="interfaces.html#helper" target="_blank" rel="noopener"><img src="images/helper-home.webp" alt="Helper home page: see all screens"></a><h3>Helper</h3><p>Sees suitable requests on a shared board, and accepts or declines.</p><p><a href="app/index.html#helper" target="_blank" rel="noopener">Open it in the app</a></p></div></div>
   <p>I researched the older adult’s point of view. The other two rest on the literature and my own assumptions.</p></section>
 
 <section class="green" id="risks"><h2>Ethical risks, and what the design does</h2>
@@ -61,8 +66,8 @@ nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;gap:10px;align-items:ce
   <div class="box"><h3>Honesty or protection</h3><p style="margin-top:.6em">Nobody is told who declined. It protects the older adult from feeling rejected, and helpers from pressure.</p></div></div></section>
 
 <section class="blue"><h2>The agent looks before it answers</h2>
-  <div class="four"><div class="box step"><h3>Think</h3><p>What do I need to find?</p></div><div class="box step"><h3>Act</h3><p>Use a tool to look in the report.</p></div><div class="box step"><h3>Observe</h3><p>Read the result. Is it enough?</p></div><div class="box step"><h3>Stop</h3><p>Answer with a source, or stop after ten steps.</p></div></div>
-  <p class="big">It repeats this until it has enough evidence from my report.</p></section>
+  <div class="four"><div class="box step"><h3>Think</h3><p>What do I need to find?</p></div><div class="box step rag"><h3>Act</h3><p>Use a tool to look in the report.</p><p class="tag">RAG enters here</p><p>One of the tools searches the report by meaning.</p></div><div class="box step rag"><h3>Observe</h3><p>Read the result. Is it enough?</p><p class="tag">RAG result</p><p>The five closest passages come back.</p></div><div class="box step"><h3>Stop</h3><p>Answer with a source, or stop after ten steps.</p></div></div>
+  <p class="big">Not enough? It goes back to Think and tries again.</p></section>
 
 <section class="sm"><h2>How and when it calls a tool</h2>
   <div class="four tool"><div class="box"><p class="lab">Where is it?</p><h3>List of sections</h3><p>Shows all headings and image IDs.</p></div><div class="box"><p class="lab">I know the section</p><h3>Read a section</h3><p>Returns the full original text.</p></div><div class="box"><p class="lab">I only know the topic</p><h3>Search by meaning</h3><p>This is the RAG tool. Returns the five closest passages.</p></div><div class="box"><p class="lab">It is about a screen or a flow</p><h3>Look at an image</h3><p>Shows the original flowchart or interface.</p></div></div>
@@ -74,6 +79,15 @@ nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;gap:10px;align-items:ce
   <div class="box"><h3>How</h3><ul><li>I split the report into 188 short passages.</li><li>A model turns each passage into numbers that represent its meaning.</li><li>The question becomes numbers too, and the five closest passages come back.</li><li>I added this as a new tool, with a description of when to use it.</li></ul></div></div>
   <p class="big">Like an exam with an open book. It invents less, but it can still make mistakes.</p></section>
 
+<section class="yellow sm fit"><h2>Two real examples from my tests</h2>
+  <div class="two"><div class="box"><p class="lab">A full run</p><h3>“What happens if a helper accepts an urgent medication collection request but never completes it?”</h3>
+  <ul><li><b>Think:</b> asks for three tools at once.</li><li><b>Act:</b> reads two sections and looks at the flowchart.</li><li><b>Observe:</b> the coordinator can follow every request on a board.</li><li><b>Stop:</b> the report does not describe an automatic alert.</li></ul>
+  <p><b>My opinion:</b> correct. I never wrote about an alert, and it did not invent one. It knew where to look, so it did not need RAG.</p></div>
+  <div class="box"><p class="lab">A search with RAG</p><h3>“What were the limitations of the interview?”</h3>
+  <ul><li>Section 3.4, Limitations of the Interview <b>0.892</b></li><li>Section 3.4, another passage <b>0.887</b></li><li>Section 3.2, Conducting the Interview <b>0.845</b></li></ul>
+  <p>The number shows how close the meaning is. The right section came first.</p></div></div>
+  <p><a href="agent.html" target="_blank" rel="noopener">Follow more runs, step by step</a></p></section>
+
 <section class="dark"><h2>Live demo</h2>
   <div class="box big" dir="rtl" lang="he" style="font-size:calc(3.6*var(--u))">ספר על החלטת תכנון קודמת ששונתה או נזנחה. מדוע זה קרה?</div>
   <p class="big">Watch the tool activity: think, act, observe, stop.</p></section>
@@ -82,10 +96,13 @@ nav{position:fixed;inset:auto 0 0;z-index:3;display:flex;gap:10px;align-items:ce
   <div class="two"><div class="box"><h3>Fixed</h3><ul><li>It could not see images, so I added a tool for them.</li><li>It forgot the conversation. Now it gets the last six messages.</li><li>My free calls ran out. I cut extra calls and added a backup model.</li><li>Answers were too long. Now the length fits the question.</li></ul></div>
   <div class="box"><h3>Not fixed yet</h3><ul><li>Flowcharts: it can still miss a condition, such as the 48-hour wait.</li><li>It corrects a mistake, but does not say that it was wrong.</li><li>Explaining the feeling of being a burden is better, but not complete.</li></ul></div></div></section>
 
-<section class="green"><h2>Offering help is not enough. People need to feel comfortable asking for it.</h2>
-  <div class="two"><div class="box"><h3>What I cannot say yet</h3><p style="margin-top:.5em">The design has not been tested with users. I did not interview helpers, coordinators, or older adults with little support.</p></div>
-  <div class="box"><h3>What I would do next</h3><p style="margin-top:.5em">Interview them, and test the time limits and the approval step with older adults.</p></div></div>
-  <p class="big">Questions? You can ask the agent.</p></section>
+<section class="green sm fit"><h2>Offering help is not enough. People need to feel comfortable asking for it.</h2>
+  <div class="two"><div class="box"><p class="lab">The literature</p><p class="nums"><b>3</b> asked for help,&ensp;<b>5</b> offered it</p><p>out of 188 posts by residents in one year, on a neighbourhood platform in Germany (Vogel et al., 2021).</p></div>
+  <div class="box"><p class="lab">My interview</p><p class="q" style="margin:.2em 0 .3em">“If I need something and they can’t, I don’t ask twice.”</p><p>His family wanted to help. He still felt that he asked too much.</p></div>
+  <div class="box"><h3>What I cannot say yet</h3><p>The design has not been tested with users. I did not interview helpers, coordinators, or older adults with little support.</p></div>
+  <div class="box"><h3>What I would do next</h3><p>Interview them, and test the time limits and the approval step with older adults.</p></div></div>
+  <div class="also"><b>See what I did:</b><a href="index.html" target="_blank" rel="noopener">The research</a><a href="interfaces.html" target="_blank" rel="noopener">The interfaces</a><a href="agent.html" target="_blank" rel="noopener">The agent</a><a href="app/index.html" target="_blank" rel="noopener">The app</a></div>
+  <p><b>Questions? You can ask the agent.</b></p></section>
 
 <nav aria-label="Slides"><button type="button" id="b">Back</button><span id="c" aria-live="polite"></span><button type="button" id="n">Next</button></nav>
 <script>

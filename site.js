@@ -83,4 +83,7 @@
   let wait = 0;
   addEventListener('scroll', () => { if (!wait) wait = requestAnimationFrame(() => { wait = 0; mark(); }); }, { passive: true });
   mark();
+
+  // Pictures load late and push the page down, so go to the linked part again once everything is there
+  addEventListener('load', () => { const t = location.hash.startsWith('#find-') && document.querySelector(location.hash); if (t) t.scrollIntoView({ behavior: 'instant' }); });
 }
