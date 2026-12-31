@@ -140,7 +140,7 @@
     const p = L.person(S, ui.person);
     return banner('Older adult · Preferences', 'Your choices matter', 'Change your preferences whenever you like. They apply to new requests.') + `<form class="card narrow" data-form="prefs">
       <h2>Who may help you?</h2><p class="muted">Only people in your trusted network are shown by name here. Registered volunteers sign up separately and are never listed individually on this screen.</p>
-      ${p.trusted.map((t) => { const h = L.helper(S, t.id); return check('t-' + t.id, t.on, esc(h.name), esc(t.rel) + (h.ready ? '' : ' · Rina will contact them first')); }).join('') || '<p>You have not added anyone yet.</p>'}
+      ${p.trusted.map((t) => { const h = L.helper(S, t.id); return check('t-' + t.id, t.on, esc(h.name), esc(t.rel) + (h.ready ? '' : ' · Not registered yet')); }).join('') || '<p>You have not added anyone yet.</p>'}
       <fieldset class="item"><legend class="sr">Add a trusted person</legend><h3>Add a trusted person</h3>${errorBox()}
         <div class="two">${field('n-name', 'Name', input('n-name', '', 'placeholder="e.g. Lina" autocomplete="off"'))}${field('n-rel', 'Relationship', input('n-rel', '', 'placeholder="e.g. Neighbour" autocomplete="off"'))}</div>
         ${field('n-phone', 'Phone number', input('n-phone', '', 'type="tel" placeholder="e.g. 050-555-0100" autocomplete="off"'), 'The coordinator uses this number to contact the person about joining your trusted network. It is not shared on task boards.')}
@@ -161,7 +161,7 @@
     const places = [['', 'Not shared'], ...L.PLACES.map((p) => [p.name, p.name])];
     return banner('Helper · Task pool', 'Help when it suits you', 'Choose requests that fit your schedule. Declining is always okay.') + `<div class="cols even"><div class="stack">
       <section class="card">${field('hp', 'My helper profile', `<select id="hp" data-change="helper">${opts(S.helpers.map((x) => [x.id, `${x.name} — ${relation(x)}`]), h.id)}</select>`)}
-        ${h.ready ? '' : '<div class="box warn">Rina will contact you before your first request appears here.</div>'}
+        ${h.ready ? '' : '<div class="box warn">You will see requests here once you are registered as a helper.</div>'}
         <div><a class="btn quiet" href="#helper-register">Register as a community volunteer</a></div><hr><h2>My task boards</h2>
         <button type="button" class="link-row" data-act="board" data-b="trusted">${I.home}<span><b>My trusted network</b><small>${n(b.trusted)}</small></span></button>
         <button type="button" class="link-row" data-act="board" data-b="community">${I.heart}<span><b>Community volunteer board</b><small>${n(b.community)}</small></span></button></section>
@@ -298,7 +298,7 @@
   }
 
   function coordVolunteers() {
-    return banner('Coordinator · Volunteer contacts', 'Volunteer contacts', 'Contact volunteers to discuss registration and coordinate assistance.') + `<section class="card"><h2>Volunteers and trusted contacts</h2>${S.helpers.map((h) => `<article class="item"><div class="ends"><h3>${esc(h.name)}</h3><span class="tag ${!h.ready ? 'review' : h.available ? 'yes' : 'no'}">${!h.ready ? 'Waiting for first contact' : h.available ? 'Available' : 'Not currently available'}</span></div><small>${esc(relation(h))}</small>
+    return banner('Coordinator · Volunteer contacts', 'Volunteer contacts', 'Contact volunteers to discuss registration and coordinate assistance.') + `<section class="card"><h2>Volunteers and trusted contacts</h2>${S.helpers.map((h) => `<article class="item"><div class="ends"><h3>${esc(h.name)}</h3><span class="tag ${!h.ready ? 'review' : h.available ? 'yes' : 'no'}">${!h.ready ? 'Not registered yet' : h.available ? 'Available' : 'Not currently available'}</span></div><small>${esc(relation(h))}</small>
       <dl class="tiles"><div><dt>Phone number</dt><dd>${esc(h.phone || 'Not provided')}</dd></div><div><dt>Email address</dt><dd>${esc(h.email || 'Not provided')}</dd></div></dl>${h.notes.map((n) => `<p class="small">${when(n.at)}: ${esc(n.text)}</p>`).join('')}<div><button type="button" class="btn${h.ready ? ' quiet' : ''}" data-act="note" data-h="${h.id}">Call / record contact note</button></div></article>`).join('')}</section><p style="margin-top:20px;text-align:end">${back('#coordinator')}</p>`;
   }
 
@@ -317,7 +317,7 @@
   const contact = () => show(`<h2 id="dlg-title">Contact Rina</h2><p>How would you like Rina to get back to you?</p><form data-form="contact"><fieldset><legend class="sr">Contact method</legend><label class="check"><input type="radio" name="channel" value="Phone call" checked><span>Call me back<small>On the number saved in your profile</small></span></label><label class="check"><input type="radio" name="channel" value="In-app message"><span>Send me a message</span></label></fieldset>${field('ctext', 'What is it about? (optional)', '<textarea id="ctext" name="ctext" placeholder="You can leave this empty"></textarea>')}<div class="ends"><button class="btn">Ask Rina to contact me</button>${closeBtn('Go back')}</div></form><small>Not an emergency service. In an emergency, call your local emergency number.</small>`);
   function noteDialog(id) {
     const h = L.helper(S, id);
-    show(`<h2 id="dlg-title">Contact ${esc(h.name)}</h2><p><b>${esc(h.phone || 'No phone number')}</b></p><form data-form="note" data-h="${h.id}">${field('ntext', 'Contact note', '<textarea id="ntext" name="ntext" required></textarea>')}${h.ready ? '' : check('nready', false, 'Ready to take part', 'Requests can reach this person only after this is ticked.')}<div class="ends"><button class="btn">Save note</button>${closeBtn('Go back')}</div></form>`);
+    show(`<h2 id="dlg-title">Contact ${esc(h.name)}</h2><p><b>${esc(h.phone || 'No phone number')}</b></p><form data-form="note" data-h="${h.id}">${field('ntext', 'Contact note', '<textarea id="ntext" name="ntext" required></textarea>')}${h.ready ? '' : check('nready', false, 'Registered as a helper', 'Requests can reach this person only after they have registered.')}<div class="ends"><button class="btn">Save note</button>${closeBtn('Go back')}</div></form>`);
   }
   function mapDialog(refocus) {
     const two = pick.for === 'route', chosen = two ? [pick.pickup, pick.destination] : [pick.deliverTo];
@@ -403,7 +403,7 @@
       const h = L.addHelper(S, { name, phone });
       L.person(S, ui.person).trusted.push({ id: h.id, rel, on: true });
       L.log(S, `${L.person(S, ui.person).name} added ${name} as a trusted contact.`);
-      errors = []; commit(`${name} was added. Rina will contact them first.`);
+      errors = []; commit(`${name} was added. They will see your requests once they are registered.`);
     },
     board(d) { ui.board = d.b; if (location.hash === '#helper-boards') { render(); $(`[data-b=${d.b}]`)?.focus(); } else go('#helper-boards'); },
     accept(d) { const ok = L.accept(S, d.id, ui.helper); save(); go('#helper'); toast(ok ? 'Thank you. The request is yours.' : 'Someone else has already accepted this request.'); },
@@ -469,8 +469,8 @@
       if (v('email') && !f.email.checkValidity()) e.push('Check the email address.');
       if (!f.want.checked || !f.agree.checked) e.push('Tick both boxes to register.');
       if (e.length) { const keep = ['first', 'last', 'tel', 'email'].map((k) => [k, f.elements[k].value]), c = ['want', 'agree'].map((k) => [k, f.elements[k].checked]); fail(e); keep.forEach(([k, x]) => { $('#' + k).value = x; }); c.forEach(([k, x]) => { $('#' + k).checked = x; }); return; }
-      const h = L.addHelper(S, { name: `${v('first')} ${v('last')}`, phone: v('tel'), email: v('email'), registered: true, scope: 'both' });
-      L.log(S, `${h.name} registered as a volunteer.`); ui.helper = h.id; save(); go('#helper'); toast('Thank you for registering. Rina will contact you.');
+      const h = L.addHelper(S, { name: `${v('first')} ${v('last')}`, phone: v('tel'), email: v('email'), registered: true, ready: true, scope: 'both' });
+      L.log(S, `${h.name} registered as a volunteer.`); ui.helper = h.id; save(); go('#helper'); L.reroute(S); save(); render(); toast('Thank you for registering. Suitable requests will appear on the community board.');
     },
     alternative(f) {
       const provider = f.provider.value.trim(), cost = f.cost.value, time = f.ptime.value.trim(), e = [];

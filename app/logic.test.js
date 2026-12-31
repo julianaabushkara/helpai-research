@@ -85,7 +85,7 @@ test('two overlapping rides cannot go to the same helper', (s) => {
   L.accept(s, 10, 'samir'); const r = ride(s, { when: L.request(s, 10).when + 30 * 60e3 });
   assert.strictEqual(L.assess(s, r, L.helper(s, 'samir')).capable, false);
 });
-test('new volunteers are not matched before the coordinator’s first contact', (s) => {
+test('people who are not registered yet do not see requests', (s) => {
   const h = L.addHelper(s, { name: 'New', registered: true, scope: 'both', destination: 'Town centre' });
   assert.strictEqual(L.boards(s, h.id).community.length, 0); h.ready = true; assert.strictEqual(L.boards(s, h.id).community.length, 1);
 });

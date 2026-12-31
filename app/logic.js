@@ -77,7 +77,7 @@
   /* Step 1. Who may help? Both sides must agree, before any other matching. */
   function eligibility(s, r, h) {
     const p = person(s, r.personId);
-    if (!h.ready) return { ok: false, why: 'Waiting for the coordinator’s first contact' };
+    if (!h.ready) return { ok: false, why: 'Not registered as a helper yet' };
     if (r.prefs.trusted.includes(h.id)) return { ok: true, via: 'trusted', why: 'In ' + p.name + '’s trusted network' };
     if (!h.registered) return { ok: false, why: 'Not in ' + p.name + '’s trusted network' };
     if (!r.prefs.volunteers) return { ok: false, why: p.name + ' chose trusted people only' };
