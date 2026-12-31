@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HelpAI presenting agent</title>
+<meta name="claude:search" content="Explainer on the AI agent that answers questions about the HelpAI research. Step through its think, act, observe and stop loop with three example questions, and read about its parts, four tools, limits, changes over time and test results. Part of a research portfolio.">
+<meta name="description" content="How the HelpAI presenting agent works: think, act, observe and stop, its four tools, its limits, how it changed, and what testing showed.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="head">
+  <a class="name" href="index.html">HelpAI research</a>
+  <nav aria-label="Sections"><a href="#loop">The loop</a><a href="#parts">Parts</a><a href="#tools">Tools</a><a href="#changed">What changed</a><a href="#limits">Limits</a><a href="#tests">Tests</a><a href="index.html">Research</a></nav>
+  <a class="btn" href="app/index.html">Try the app</a>
+</header>
+<main id="content">
+<section class="band blue" id="loop"><div class="in">
+  <h1>An agent that looks before it answers</h1>
+  <p class="wide intro">I built an AI agent to present this research. It answers questions using only my report, which I call the Project Book. Choose a question and follow what it does.</p>
+  <div class="tabs" id="asks" role="group" aria-label="Choose a question"></div>
+  <div class="run"><ol class="ring" id="ring" aria-label="The four stages"><li data-k="think"><b>Think</b>the model decides the next step</li><li data-k="act"><b>Act</b>the program runs a tool</li><li data-k="observe"><b>Observe</b>the result goes back, and it thinks again</li><li data-k="stop"><b>Stop</b>enough evidence, or ten steps</li></ol>
+  <div id="log" aria-live="polite"></div></div>
+  <div class="row"><button type="button" class="btn light" id="back">Previous step</button><button type="button" class="btn" id="on">Next step</button></div>
+  <p class="src">These examples are written to show the process. They are not recordings, and the thoughts are paraphrased. The three search scores in the first one come from a real test in my notebook.</p>
+</div></section>
+
+<section class="band" id="two"><div class="in">
+  <h2>There are two AIs in this project</h2>
+  <div class="cols"><div><h3>HelpAI, inside the service</h3><p>It works in the background of the design: reading requests and suggesting helpers. It is a proposal. Older adults never have to talk to it.</p></div><div><h3>The presenting agent</h3><p>This one exists and runs. It explains the research to an audience, and has no part in arranging help. This page is mostly about it.</p></div></div>
+  <h3 class="mid">Why an agent, and not one prompt</h3>
+  <div class="walls"><p class="hd"><b>One prompt</b><b>This agent</b></p><p><span>Knows only what is pasted in</span><span>Looks things up in the 51 sections and 20 images of my report</span></p><p><span>Writes one answer in one pass</span><span>Reads the result, and searches again if it is not enough</span></p><p><span>Cannot tell that something is missing</span><span>Checks before it says “This is not documented in the Project Book”</span></p></div>
+</div></section>
+
+<section class="band yellow" id="parts"><div class="in">
+  <h2>The parts it is made of</h2>
+  <div class="six"><article><h3>Goal and instructions</h3><p>Explain the project, its ethics and its evidence, honestly. The instructions set what to look for, how to cite, and when to admit a gap.</p></article><article><h3>Language model</h3><p>Gemini 3.1 Flash-Lite decides the next step. If its service returns certain errors, a second model, Gemini 3.6 Flash, takes over.</p></article><article><h3>Context</h3><p>The question, the report’s table of contents, and the last six messages, so it can follow a conversation.</p></article><article><h3>Tools</h3><p>Four ways to look something up. The model only asks for a tool. The program runs it.</p></article><article><h3>The loop</h3><p>Think, act, observe, and again. Each result is added to the context before the next decision.</p></article><article><h3>Stop rule</h3><p>It stops when it has an answer, or after ten steps. In the chat, a final pass also trims repetition before the answer appears.</p></article></div>
+</div></section>
+
+<section class="band" id="tools"><div class="in">
+  <h2>Four tools, all for looking things up</h2>
+  <p class="wide">The model reads a short description of each tool and picks the ones it needs. It can ask for several at once.</p>
+  <div class="tools"><article><h3>The table of contents</h3><p><code>list_sections</code></p><dl><dt>It gives</dt><dd>Nothing</dd><dt>It gets back</dt><dd>Every heading, with the IDs of the images in it</dd><dt>Used when</dt><dd>It needs to know where something is</dd></dl></article><article><h3>One section, in full</h3><p><code>read_section</code></p><dl><dt>It gives</dt><dd>A heading, such as “3.4 Limitations of the Interview”</dd><dt>It gets back</dt><dd>The original text, its subsections, and links to related sections</dd><dt>Used when</dt><dd>It knows which part it needs</dd></dl></article><article><h3>Search by meaning</h3><p><code>semantic_search</code></p><dl><dt>It gives</dt><dd>A question, in English, Hebrew or another language</dd><dt>It gets back</dt><dd>The five closest passages, each with its source and a similarity score</dd><dt>Used when</dt><dd>The wording is different, or the answer is spread out</dd></dl></article><article><h3>Look at an image</h3><p><code>read_visual</code></p><dl><dt>It gives</dt><dd>An image ID, such as V04</dd><dt>It gets back</dt><dd>The original flowchart or wireframe, with the text around it</dd><dt>Used when</dt><dd>The question is about a screen or a flow</dd></dl></article></div>
+  <h3 class="mid">How search by meaning works</h3>
+  <p class="wide">The report is cut into 188 overlapping passages. A multilingual model, <code>multilingual-e5-small</code>, turns each passage into a list of numbers that represents its meaning. A question becomes numbers in the same way, and the closest passages are returned. A close match is only a lead. The agent still has to check that it answers the question.</p>
+</div></section>
+
+<section class="band green" id="changed"><div class="in">
+  <h2>How both of them changed</h2>
+  <h3 class="mid first">HelpAI’s role in the service</h3><ol class="tl four"><li><h3>First idea</h3><p>HelpAI is a conversational AI. Older adults talk to it, and it runs the whole process.</p><p class="why2"><b>Why</b> I assumed speaking would be easier than using an app.</p></li><li><h3>After the literature</h3><p>Conversational AI stays in the design, but as a question to test.</p><p class="why2"><b>Why</b> The barriers were also about trust, shame and safety, which a chatbot does not solve.</p></li><li><h3>After the interview</h3><p>HelpAI moves to the background. It reads requests and suggests suitable helpers. A person does the talking.</p><p class="why2"><b>Why</b> “No, I do not want that, I want someone human to talk to.”</p></li><li><h3>In the clickable prototype</h3><p>Fixed rules stand in for the AI, so every match can be explained.</p><p class="why2"><b>Why</b> How well a real model would read requests has not been tested.</p></li></ol>
+  <h3 class="mid">The presenting agent, in the order I built it</h3><ol class="tl"><li><h3>One tool</h3><p>It could read one section, if it was given the right heading.</p><p class="why2"><b>Why</b> Loading the whole report into every prompt was not the aim. It should look for what it needs.</p></li><li><h3>A table of contents</h3><p>I added list_sections, so it can find the right heading by itself.</p><p class="why2"><b>Why</b> It cannot ask for a section it does not know about.</p></li><li><h3>Search by meaning</h3><p>I split the report into passages of 150 words and added semantic_search.</p><p class="why2"><b>Why</b> People ask in their own words, and in Hebrew, while the report is in English.</p></li><li><h3>Images</h3><p>I added read_visual, with an ID for each of the 20 flowcharts and wireframes.</p><p class="why2"><b>Why</b> Much of the design is in the pictures. Text alone misses it.</p></li><li><h3>Stricter evidence</h3><p>It now has to use an evidence tool before it answers. I also added the backup model and conversation memory.</p><p class="why2"><b>Why</b> A heading is not proof. Follow-up questions also need what was said before.</p></li><li><h3>A place to ask</h3><p>I built a chat with suggested topics, the images it used, its tool activity, and a transcript to download.</p><p class="why2"><b>Why</b> The audience can see where an answer came from.</p></li></ol>
+</div></section>
+
+<section class="band" id="limits"><div class="in">
+  <h2>Some rules are enforced, others are only requested</h2>
+  <p class="wide">The difference matters. The program enforces the first list every time. The model usually follows the second, but it can fail.</p>
+  <div class="cols"><div><h3>Enforced by the program</h3><ul><li>It must use an evidence tool first. With no evidence, it gives no answer.</li><li>It has four tools, and all of them only read. None can send, book or change anything.</li><li>Tool names and inputs are checked. A failed tool returns an error message and the agent carries on.</li><li>Ten steps, six images and ten passages per search are the most it can use.</li></ul></div><div><h3>Requested in the instructions</h3><ul><li>Cite the section or image behind each claim.</li><li>Never treat one interview as if it spoke for all older adults.</li><li>Keep evidence, assumptions and proposed features apart.</li><li>Say “This was not examined” when it was not.</li><li>Never share personal details.</li></ul></div></div>
+  <h3 class="mid">Four ways an agent can fail, and what I did</h3>
+  <div class="trades"><article><h4>It never stops</h4><p>A limit of ten steps. Then it asks for a more specific question.</p></article><article><h4>It takes a wrong action</h4><p>Its tools can only read, so a wrong step costs time but changes nothing.</p></article><article><h4>A tool returns a bad result</h4><p>Errors come back in plain words. Search results carry a reminder that they may be partial.</p></article><article><h4>It costs too much</h4><p>A small model, only four tools, and limits on images and passages.</p></article></div>
+</div></section>
+
+<section class="band blue" id="tests"><div class="in">
+  <h2>What testing showed</h2>
+  <p class="wide">I asked it twelve questions in Hebrew and compared the answers with my report. I also tested each tool separately.</p>
+  <div class="tests"><p class="worked"><b>Worked</b><span>It explained why the design changed, and did not defend the old version.</span></p><p class="worked"><b>Worked</b><span>It said that reducing the feeling of being a burden is an assumption, not a result.</span></p><p class="worked"><b>Worked</b><span>It named helpers and coordinators as the people I had not interviewed.</span></p><p class="missed"><b>Missed</b><span>Asked to explain the whole flow, it left out the 48-hour wait for errands that are not urgent, and the option to ask through the coordinator. Asked directly, it described both ways of asking correctly.</span></p><p class="missed"><b>Missed</b><span>Asked about people with no trusted contacts and no money, it forgot community volunteers. When I challenged it, it corrected the answer, but did not say it had been wrong.</span></p><p class="missed"><b>Missed</b><span>In a search test, the Hebrew question about giving something back did not return the right section in its top three. The same question in English did.</span></p></div>
+  <h3 class="mid">What I would improve next</h3><ul class="nxt"><li>Test it with a fixed list of questions and the points each answer must include.</li><li>Tell it to say clearly when it is correcting itself.</li><li>Take the interview transcript out of its copy of the report. Today an instruction protects the participant’s details. Leaving them out would be safer.</li></ul>
+</div></section>
+<section class="band dark"><div class="in end"><div><h2>See what it talks about</h2><p>Read the research, or try the design the agent explains.</p></div><a class="btn yellowb" href="index.html">Read the research</a></div></section>
+</main>
+<footer><div class="in"><span>Juliana Abu Shakra</span><a href="https://julianaabushkara.github.io/ux-research-portfolio/">Full portfolio</a><a href="https://www.linkedin.com/in/juliana-abu-shkara">LinkedIn</a><a href="https://github.com/julianaabushkara">GitHub</a></div></footer>
+<dialog id="viewer" aria-labelledby="vt"><div class="vh"><b id="vt"></b><button type="button" id="vz" aria-pressed="false">Full size</button><button type="button" id="vc">Close</button></div><div class="vb" tabindex="0" role="region" aria-label="Enlarged image"><img alt=""></div></dialog>
+<script src="agent.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
